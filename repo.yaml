@@ -35,7 +35,7 @@ items:
   A08: {status: done, note: "VERSION, CITATION.cff, CHANGELOG.md checked by tasks.py audit"}
   A09: {status: done, note: "tasks.py test and tasks.py reproduce exit 0"}
   A10: {status: done, note: "Informational .github/workflows/ci.yml on push to main"}
-  A11: {status: partial, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; published live at https://github.com/0thernes/erdos-142-uniform-doubling-k"}
+  A11: {status: done, note: "Published GitHub release v1.0.0 with attached white paper PDF and SHA256SUMS.txt"}
   A12: {status: done, note: ".gitignore excludes .lake and transient build outputs"}
   A13: {status: done, note: ".gitattributes and .editorconfig enforce LF"}
   A14: {status: done, note: "CONTRIBUTING.md documents direct-to-main workflow"}
@@ -43,7 +43,7 @@ items:
   A16: {status: done, note: "SECURITY.md with supported version and private contact"}
   A17: {status: done, note: "SUPPORT.md with verified links"}
   A18: {status: n/a, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; published live at https://github.com/0thernes/erdos-142-uniform-doubling-k"}
-  A19: {status: partial, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; published live at https://github.com/0thernes/erdos-142-uniform-doubling-k"}
+  A19: {status: done, note: "About description and 6 topics live on GitHub (erdos-problem-142, additive-combinatorics, arithmetic-progressions, lean4, formal-verification, cantor-packing)"}
   A20: {status: done, note: "docs/architecture.md with Mermaid diagram and docs/build-standard.md"}
   A21: {status: n/a, note: "Small focused proof repository; design choices documented in docs/architecture.md and STATEMENT_FIDELITY.md"}
   A22: {status: done, note: "CITATION.cff version 1.0.0"}

@@ -74,4 +74,4 @@ See [LIMITATIONS.md](LIMITATIONS.md) for the full epistemic, formalization, and 
 
 ## Citation & Integrity
 
-Cite via [CITATION.cff](CITATION.cff). All tracked files are checksummed in [SHA256SUMS.txt](SHA256SUMS.txt) (`python3 tasks.py checksums`).
+Cite via [CITATION.cff](CITATION.cff) · [GitHub Release `v1.0.0`](https://github.com/0thernes/erdos-142-uniform-doubling-k/releases/tag/v1.0.0). All tracked files are checksummed in [SHA256SUMS.txt](SHA256SUMS.txt) (`python3 tasks.py checksums`).
