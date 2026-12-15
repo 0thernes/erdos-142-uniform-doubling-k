@@ -1,5 +1,6 @@
+module
 -- SPDX-License-Identifier: Apache-2.0
-import PalomarSolution
+public import PalomarSolution
 
 /-!
 # Non-Vacuity Witnesses for `erdos-142-uniform-doubling-k`
@@ -10,6 +11,8 @@ instantiations of every headline theorem).
 -/
 
 namespace UniformDoublingK.NonVacuity
+
+@[expose] public section
 
 open UniformDoublingK.Palomar
 open UniformDoublingK.Core
@@ -38,4 +41,5 @@ theorem nonvac_thm5_q10 :
     ∃ K0 : Nat, ∀ k : Nat, K0 ≤ k → ∀ N : Nat, 1 ≤ N → 19 * r k N ≤ 10 * r k (2 * N) :=
   inf_doubling_tends_to_two 10 (by decide)
 
+end
 end UniformDoublingK.NonVacuity

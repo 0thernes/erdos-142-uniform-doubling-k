@@ -1,6 +1,7 @@
+module
 -- SPDX-License-Identifier: Apache-2.0
-import UniformDoublingK.Core
-import UniformDoublingK.DualCerts
+public import UniformDoublingK.Core
+public import UniformDoublingK.DualCerts
 
 /-!
 # Palomar Solution Surface for `erdos-142-uniform-doubling-k`
@@ -12,6 +13,8 @@ Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms
 -/
 
 namespace UniformDoublingK.Palomar
+
+@[expose] public section
 
 open UniformDoublingK.Core
 open UniformDoublingK.DualCerts
@@ -57,4 +60,5 @@ theorem small_k_sharp_all_N_bounds :
   ⟨k6_all_N_17_over_11, k7_all_N_21_over_13, k8_all_N_5_over_3,
    k9_all_N_32_over_19, k10_all_N_19_over_11, k12_all_N_16_over_9, k16_all_N_11_over_6⟩
 
+end
 end UniformDoublingK.Palomar

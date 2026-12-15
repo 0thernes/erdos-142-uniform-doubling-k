@@ -1,5 +1,6 @@
+module
 -- SPDX-License-Identifier: Apache-2.0
-import UniformDoublingK.Defs
+public import UniformDoublingK.Defs
 
 /-!
 # Core Theory: Binary-Tree Cantor Packing & All-k Uniform Interval Doubling
@@ -14,6 +15,8 @@ Zero-Mathlib Lean 4.35.0 proofs of:
 -/
 
 namespace UniformDoublingK.Core
+
+@[expose] public section
 
 open UniformDoublingK.Palomar
 
@@ -773,4 +776,5 @@ theorem inf_doubling_tends_to_two_proof (q : Nat) (hq : 1 ≤ q) :
     exact Nat.le_trans hstep1 hstep2
   exact Nat.le_of_mul_le_mul_left hcomb (by omega)
 
+end
 end UniformDoublingK.Core

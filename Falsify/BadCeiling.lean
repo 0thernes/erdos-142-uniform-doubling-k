@@ -1,3 +1,4 @@
+module
 -- SPDX-License-Identifier: Apache-2.0
 -- NEGATIVE CONTROL (MUST FAIL TO ELABORATE): Exceeds the universal ceiling 5/3 at k = 6, N = 3.
 import PalomarSolution

@@ -1,5 +1,6 @@
+module
 -- SPDX-License-Identifier: Apache-2.0
-import UniformDoublingK.Core
+public import UniformDoublingK.Core
 
 /-!
 # Sharp All-N Dual-Certified Rational Improvements (k = 6, 7, 8, 9, 10, 12, 16, 20, 32, 64, 128)
@@ -10,6 +11,8 @@ mixed floor/ceiling subadditivity and two-block separation certificates.
 -/
 
 namespace UniformDoublingK.DualCerts
+
+@[expose] public section
 
 open UniformDoublingK.Palomar
 open UniformDoublingK.Core
@@ -520,4 +523,5 @@ theorem k128_all_N_119_over_60 (k N : Nat) (hk : 128 ≤ k) (hN : 1 ≤ N) :
   all_k_cantor_doubling_proof k 6 59 N (by omega) (by decide) (by decide)
     (cantor_pack_mono (k0 := 128) (by decide) hk (by decide)) hN
 
+end
 end UniformDoublingK.DualCerts

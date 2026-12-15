@@ -1,3 +1,4 @@
+module
 -- SPDX-License-Identifier: Apache-2.0
 /-!
 # Palomar Challenge Surface: Sharp All-k Uniform Interval Doubling & Binary-Tree Cantor Packing for r_k(N)
@@ -8,6 +9,8 @@ zero `admit`, zero `native_decide`, and zero custom axioms in `PalomarSolution.l
 -/
 
 namespace UniformDoublingK.Palomar
+
+@[expose] public section
 
 /-- A list of natural numbers is `k`-AP-free if it contains no nonconstant `k`-term
 arithmetic progression `a, a + d, ..., a + (k - 1) * d` with `d > 0`. -/
@@ -98,4 +101,5 @@ theorem small_k_sharp_all_N_bounds :
     (∀ k N : Nat, 16 ≤ k → 1 ≤ N → 11 * r k N ≤ 6 * r k (2 * N)) := by
   sorry
 
+end
 end UniformDoublingK.Palomar

@@ -1,3 +1,4 @@
+module
 -- SPDX-License-Identifier: Apache-2.0
 /-!
 # Shared Core Definitions for `erdos-142-uniform-doubling-k`
@@ -8,6 +9,8 @@ anywhere in the transitive dependency closure of `PalomarSolution`).
 -/
 
 namespace UniformDoublingK.Palomar
+
+@[expose] public section
 
 /-- A list of natural numbers is `k`-AP-free if it contains no nonconstant `k`-term
 arithmetic progression `a, a + d, ..., a + (k - 1) * d` with `d > 0`. -/
@@ -35,4 +38,5 @@ def bitLen : Nat → Nat
   | 0 => 0
   | n + 1 => 1 + bitLen ((n + 1) / 2)
 
+end
 end UniformDoublingK.Palomar

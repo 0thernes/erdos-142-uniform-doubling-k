@@ -1,3 +1,4 @@
+module
 -- SPDX-License-Identifier: Apache-2.0
 -- NEGATIVE CONTROL (MUST FAIL TO ELABORATE): The N = 1 floor/ceil edge case Lean caught in sep_fcf.
 import UniformDoublingK.DualCerts

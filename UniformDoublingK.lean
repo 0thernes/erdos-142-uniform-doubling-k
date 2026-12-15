@@ -1,3 +1,4 @@
+module
 -- SPDX-License-Identifier: Apache-2.0
-import UniformDoublingK.Core
-import UniformDoublingK.DualCerts
+public import UniformDoublingK.Core
+public import UniformDoublingK.DualCerts
