@@ -10,6 +10,7 @@ Zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX paper proving sharp all-k u
 - **Contact / Web / GitHub:** `0_0@0thernes.art` · `https://0thernes.art` · `https://github.com/0thernes`
 - **Toolchain:** `leanprover/lean4:v4.35.0` (zero Mathlib / zero external Lean dependencies); `autoImplicit = false`, `relaxedAutoImplicit = false`
 - **Licenses:** `Apache-2.0` (Lean/Python code) · `CC-BY-4.0` (manuscript & documentation)
+- **Software Heritage SWHID:** [`swh:1:snp:39471a954d48990597ad9fc37df16690cb95633d`](https://archive.softwareheritage.org/swh:1:snp:39471a954d48990597ad9fc37df16690cb95633d) (request `2765473`, `accepted/succeeded/full`, 2026-12-15)
 
 [**Quickstart**](#quickstart) · [**Usage**](#usage) · [**Claims & Falsification**](CLAIMS.md) · [**Limitations**](LIMITATIONS.md) · [**Replication**](REPLICATION.md) · [**Architecture**](docs/architecture.md) · [**White Paper**](paper/Donahue_2026_all_k_uniform_doubling.pdf) · [**License**](LICENSE)
 

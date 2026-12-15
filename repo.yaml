@@ -59,7 +59,7 @@ items:
   A32: {status: done, note: "AGENTS.md canonical (<32 KiB), CLAUDE.md, GEMINI.md, .cursor/rules/build-standard.mdc, llms.txt, generated llms-full.txt"}
   A33: {status: done, note: "No runtime env vars required; prerequisites pinned in lean-toolchain and REPLICATION.md"}
   A34: {status: n/a, note: "Not a service or long-running job"}
-  A35: {status: done, note: "Mirrored in erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive (archived on Software Heritage)"}
+  A35: {status: done, note: "Dedicated Software Heritage SWHID swh:1:snp:39471a954d48990597ad9fc37df16690cb95633d (req 2765473, 2026-12-15), plus mirrored in atlas, dossier, and 0thernes-research-archive"}
   A36: {status: n/a, note: "Not a deployed service"}
   A37: {status: n/a, note: "No speed or latency claims"}
   A38: {status: done, note: "No UI; English-only mathematical prose stated in LIMITATIONS.md"}
@@ -107,7 +107,7 @@ items:
   B35: {status: done, note: "Static audit in tasks.py audit checks R4, identity hygiene, and digests"}
   B36: {status: n/a, note: "Static formal proof repo with no untrusted inputs, secrets, or network I/O"}
   B37: {status: done, note: "SHA256SUMS.txt verified by tasks.py checksums"}
-  B38: {status: partial, note: "Archived in 0thernes-research-archive with DigiCert RFC 3161 TSA; standalone GitHub attestation pending repo publish"}
+  B38: {status: partial, note: "Archived in 0thernes-research-archive with DigiCert RFC 3161 TSA; standalone GitHub release v1.0.0 and SWHID swh:1:snp:39471a954d48990597ad9fc37df16690cb95633d live"}
   B39: {status: done, note: "All artifacts and PDFs hashed in SHA256SUMS.txt"}
   B40: {status: done, note: "AXIOMS.txt, STATEMENT_FIDELITY.md, and verifier transcripts recorded"}
   B41: {status: done, note: "LIMITATIONS.md states scope, AI assistance, and open status of Erdos #142"}

@@ -13,6 +13,10 @@ authors:
     email: "0_0@0thernes.art"
 repository-code: "https://github.com/0thernes/erdos-142-uniform-doubling-k"
 url: "https://github.com/0thernes/erdos-142-uniform-doubling-k"
+identifiers:
+  - type: swh
+    value: "swh:1:snp:39471a954d48990597ad9fc37df16690cb95633d"
+    description: "Software Heritage snapshot of v1.0.0 (request 2765473, 2026-12-15)"
 keywords:
   - "Erdos Problem 142"
   - "arithmetic progressions"

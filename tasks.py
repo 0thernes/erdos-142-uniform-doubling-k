@@ -70,6 +70,10 @@ def cmd_regen_checksums() -> None:
     for rel in sorted(p for p in tracked if p and p != "SHA256SUMS.txt"):
         p = ROOT / rel
         if p.is_file():
+            if p.suffix.lower() not in (".pdf", ".png", ".jpg", ".gz", ".zip", ".tsr", ".ots"):
+                raw = p.read_bytes()
+                if b"\r\n" in raw:
+                    p.write_bytes(raw.replace(b"\r\n", b"\n"))
             lines.append(f"{sha256_file(p)}  {rel}\n")
     (ROOT / "SHA256SUMS.txt").write_bytes("".join(lines).encode("utf-8"))
     print(f"Wrote SHA256SUMS.txt ({len(lines)} files)")

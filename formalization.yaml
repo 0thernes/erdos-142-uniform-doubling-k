@@ -18,14 +18,11 @@ project:
     native_decide, and zero custom axioms, auditing strictly within [propext, Classical.choice,
     Quot.sound].
   authors:
-    - name: "Alexander Stephen Donahue"
-      orcid: "0009-0006-8168-9648"
-      github: "0thernes"
+    - "Alexander Stephen Donahue"
   responsible_maintainers:
-    - name: "Alexander Stephen Donahue"
-      orcid: "0009-0006-8168-9648"
-      github: "0thernes"
+    - "Alexander Stephen Donahue"
   license: "Apache-2.0"
+  orcid: "0009-0006-8168-9648"
 
 classification:
   arxiv:
@@ -46,7 +43,7 @@ sources:
     type: "preprint"
     location: "Theorems 1-6 and Corollaries 6.1-6.4 (original work; not peer reviewed)"
     relationship: "formalizes"
-    author_endorsement: "self"
+    author_endorsement: "participated"
 
 status:
   scope: >-
