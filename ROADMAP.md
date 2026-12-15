@@ -6,7 +6,7 @@ Updated: 2026-12-15 (`v1.0.0`).
 - Maintain `v1.0.0` Build Standard v1.2.0 and Palomar package readiness (`lake build`, `leanchecker`, `VerifyAxioms.lean`, `scripts/verify_suite1.py --check-lean`).
 
 ## Next
-- Publish standalone GitHub repository `0thernes/erdos-142-uniform-doubling-k` once interactive `gh auth login` is renewed, mint a dedicated Software Heritage SWHID, and submit to the Palomar Registry.
+- Standalone public repository live at `https://github.com/0thernes/erdos-142-uniform-doubling-k`; mint dedicated Software Heritage SWHID and submit to the Palomar Registry.
 - Close the residual finite-$k$ gap between the mixed floor/ceiling dual certificates and the universal ceiling $2 - 1/\lceil k/2 \rceil$ for $k \in \{6, 7, 9, 10, 11\}$.
 
 ## Later

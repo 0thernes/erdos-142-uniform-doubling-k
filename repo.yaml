@@ -26,7 +26,7 @@ flags:
   formal: true
 items:
   A01: {status: done, note: "README.md with one-line purpose, status, links, and verified commands"}
-  A02: {status: n/a, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; standalone GitHub repo awaiting gh auth login"}
+  A02: {status: done, note: "Live informational CI badge pointing to https://github.com/0thernes/erdos-142-uniform-doubling-k/actions/workflows/ci.yml"}
   A03: {status: done, note: "README.md Quickstart verified locally"}
   A04: {status: done, note: "README.md Usage includes common, full Lean, and negative-control failure paths"}
   A05: {status: n/a, note: "Pure formal proof and CLI verifier package (no UI/visual app)"}
@@ -35,26 +35,26 @@ items:
   A08: {status: done, note: "VERSION, CITATION.cff, CHANGELOG.md checked by tasks.py audit"}
   A09: {status: done, note: "tasks.py test and tasks.py reproduce exit 0"}
   A10: {status: done, note: "Informational .github/workflows/ci.yml on push to main"}
-  A11: {status: partial, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; standalone GitHub repo awaiting gh auth login"}
+  A11: {status: partial, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; published live at https://github.com/0thernes/erdos-142-uniform-doubling-k"}
   A12: {status: done, note: ".gitignore excludes .lake and transient build outputs"}
   A13: {status: done, note: ".gitattributes and .editorconfig enforce LF"}
   A14: {status: done, note: "CONTRIBUTING.md documents direct-to-main workflow"}
   A15: {status: done, note: "CODE_OF_CONDUCT.md with real contact 0_0@0thernes.art"}
   A16: {status: done, note: "SECURITY.md with supported version and private contact"}
   A17: {status: done, note: "SUPPORT.md with verified links"}
-  A18: {status: n/a, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; standalone GitHub repo awaiting gh auth login"}
-  A19: {status: partial, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; standalone GitHub repo awaiting gh auth login"}
+  A18: {status: n/a, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; published live at https://github.com/0thernes/erdos-142-uniform-doubling-k"}
+  A19: {status: partial, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; published live at https://github.com/0thernes/erdos-142-uniform-doubling-k"}
   A20: {status: done, note: "docs/architecture.md with Mermaid diagram and docs/build-standard.md"}
   A21: {status: n/a, note: "Small focused proof repository; design choices documented in docs/architecture.md and STATEMENT_FIDELITY.md"}
   A22: {status: done, note: "CITATION.cff version 1.0.0"}
   A23: {status: done, note: "Clean main-only Git history under real author identity"}
   A24: {status: done, note: "Zero secrets, zero build outputs, all files under 5 MB"}
   A25: {status: partial, note: "Verified locally on Windows; CI workflow defined for Ubuntu Linux"}
-  A26: {status: n/a, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; standalone GitHub repo awaiting gh auth login"}
+  A26: {status: n/a, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; published live at https://github.com/0thernes/erdos-142-uniform-doubling-k"}
   A27: {status: n/a, note: "No web app or Pages site"}
   A28: {status: n/a, note: "Research proof package, not an installable registry library"}
   A29: {status: done, note: "ROADMAP.md with Now, Next, Later, Not planned"}
-  A30: {status: n/a, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; standalone GitHub repo awaiting gh auth login"}
+  A30: {status: n/a, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; published live at https://github.com/0thernes/erdos-142-uniform-doubling-k"}
   A31: {status: done, note: "tasks.py and justfile with one-word setup/test/reproduce/audit/checksums"}
   A32: {status: done, note: "AGENTS.md canonical (<32 KiB), CLAUDE.md, GEMINI.md, .cursor/rules/build-standard.mdc, llms.txt, generated llms-full.txt"}
   A33: {status: done, note: "No runtime env vars required; prerequisites pinned in lean-toolchain and REPLICATION.md"}

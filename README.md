@@ -1,5 +1,7 @@
 # Sharp All-$k$ Uniform Interval Doubling and Binary-Tree Cantor Packing for $r_k(N)$
 
+[![CI](https://github.com/0thernes/erdos-142-uniform-doubling-k/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/erdos-142-uniform-doubling-k/actions/workflows/ci.yml)
+
 Zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX paper proving sharp all-k uniform interval doubling bounds and exact binary-tree Cantor packing for r_k(N).
 
 **Active** · Version `1.0.0` · 15 December 2026 · **Unrefereed** · **Erdős Problem #142 remains OPEN**
