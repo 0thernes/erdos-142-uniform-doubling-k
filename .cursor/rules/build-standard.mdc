@@ -1,0 +1,6 @@
+---
+description: Canonical project rules and Build Standard v1.2.0 pointer
+alwaysApply: true
+---
+
+Follow `AGENTS.md` (canonical project instructions) and `docs/build-standard.md` (Build Standard for LLMs v1.2.0). Never add rules here that conflict with `AGENTS.md`.

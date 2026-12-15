@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=./repo-standard.schema.json
+# Project manifest for Build Standard for LLMs v1.2.0.
+standard: "1.2.0"
+name: "erdos-142-uniform-doubling-k"
+description: "Zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX paper proving sharp all-k uniform interval doubling bounds and exact binary-tree Cantor packing for r_k(N)."
+owner: "0thernes"
+year: 2026
+project_type: research
+stack: [python, other]
+flags:
+  public: true
+  package: false
+  visual: false
+  ui: false
+  native: false
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: false
+  concurrent: false
+  numeric: true
+  experimental: false
+  ml: false
+  formal: true
+items:
+  A01: {status: done, note: "README.md with one-line purpose, status, links, and verified commands"}
+  A02: {status: n/a, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; standalone GitHub repo awaiting gh auth login"}
+  A03: {status: done, note: "README.md Quickstart verified locally"}
+  A04: {status: done, note: "README.md Usage includes common, full Lean, and negative-control failure paths"}
+  A05: {status: n/a, note: "Pure formal proof and CLI verifier package (no UI/visual app)"}
+  A06: {status: done, note: "LICENSE (Apache-2.0 code / CC-BY-4.0 paper)"}
+  A07: {status: done, note: "CHANGELOG.md with Unreleased and [1.0.0]"}
+  A08: {status: done, note: "VERSION, CITATION.cff, CHANGELOG.md checked by tasks.py audit"}
+  A09: {status: done, note: "tasks.py test and tasks.py reproduce exit 0"}
+  A10: {status: done, note: "Informational .github/workflows/ci.yml on push to main"}
+  A11: {status: partial, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; standalone GitHub repo awaiting gh auth login"}
+  A12: {status: done, note: ".gitignore excludes .lake and transient build outputs"}
+  A13: {status: done, note: ".gitattributes and .editorconfig enforce LF"}
+  A14: {status: done, note: "CONTRIBUTING.md documents direct-to-main workflow"}
+  A15: {status: done, note: "CODE_OF_CONDUCT.md with real contact 0_0@0thernes.art"}
+  A16: {status: done, note: "SECURITY.md with supported version and private contact"}
+  A17: {status: done, note: "SUPPORT.md with verified links"}
+  A18: {status: n/a, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; standalone GitHub repo awaiting gh auth login"}
+  A19: {status: partial, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; standalone GitHub repo awaiting gh auth login"}
+  A20: {status: done, note: "docs/architecture.md with Mermaid diagram and docs/build-standard.md"}
+  A21: {status: n/a, note: "Small focused proof repository; design choices documented in docs/architecture.md and STATEMENT_FIDELITY.md"}
+  A22: {status: done, note: "CITATION.cff version 1.0.0"}
+  A23: {status: done, note: "Clean main-only Git history under real author identity"}
+  A24: {status: done, note: "Zero secrets, zero build outputs, all files under 5 MB"}
+  A25: {status: partial, note: "Verified locally on Windows; CI workflow defined for Ubuntu Linux"}
+  A26: {status: n/a, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; standalone GitHub repo awaiting gh auth login"}
+  A27: {status: n/a, note: "No web app or Pages site"}
+  A28: {status: n/a, note: "Research proof package, not an installable registry library"}
+  A29: {status: done, note: "ROADMAP.md with Now, Next, Later, Not planned"}
+  A30: {status: n/a, note: "Live on GitHub inside erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive; standalone GitHub repo awaiting gh auth login"}
+  A31: {status: done, note: "tasks.py and justfile with one-word setup/test/reproduce/audit/checksums"}
+  A32: {status: done, note: "AGENTS.md canonical (<32 KiB), CLAUDE.md, GEMINI.md, .cursor/rules/build-standard.mdc, llms.txt, generated llms-full.txt"}
+  A33: {status: done, note: "No runtime env vars required; prerequisites pinned in lean-toolchain and REPLICATION.md"}
+  A34: {status: n/a, note: "Not a service or long-running job"}
+  A35: {status: done, note: "Mirrored in erdos-142-atlas, erdos-142-frontier-dossier, and 0thernes-research-archive (archived on Software Heritage)"}
+  A36: {status: n/a, note: "Not a deployed service"}
+  A37: {status: n/a, note: "No speed or latency claims"}
+  A38: {status: done, note: "No UI; English-only mathematical prose stated in LIMITATIONS.md"}
+  A39: {status: done, note: "THIRD_PARTY_NOTICES.md lists toolchain and dependencies"}
+  A40: {status: n/a, note: "Does not call or ship an AI model at runtime"}
+  A41: {status: n/a, note: "Initial v1.0.0 release; no prior public API"}
+  A42: {status: done, note: "README declares Active status"}
+  A43: {status: done, note: "NonVacuity.lean provides executable concrete instantiations"}
+  A44: {status: n/a, note: "Domain definitions given in STATEMENT_FIDELITY.md and paper"}
+  A45: {status: n/a, note: "Collects and stores no personal data"}
+  B01: {status: done, note: "tasks.py reproduce builds and verifies end-to-end"}
+  B02: {status: done, note: "Pinned lean-toolchain and lake-manifest.json"}
+  B03: {status: done, note: "100% deterministic Lean kernel proofs and exact-integer/Fraction Python verifier"}
+  B04: {status: done, note: "CLAIMS.md maps all 8 claims to Lean theorems, verifier checks, and refutation conditions"}
+  B05: {status: done, note: "Every claim maps to Lean theorem + Falsify negative control + exact Python check"}
+  B06: {status: done, note: "3 adversarial negative controls in Falsify/*.lean verified rejected by Lean 4"}
+  B07: {status: done, note: "No bugs fixed post-v1.0.0; negative controls guard boundary hypotheses"}
+  B08: {status: done, note: "AXIOMS.txt and SHA256SUMS.txt golden verification"}
+  B09: {status: done, note: "comparator.json, formalization.yaml, and repo.yaml schema validated"}
+  B10: {status: done, note: "Exact parametric sweeps in Python verifier over broad parameter grids"}
+  B11: {status: done, note: "Independent exact-arithmetic Python verifier cross-checks Lean kernel theorems"}
+  B12: {status: done, note: "Lean 4 kernel and independent leanchecker serve as formal oracle"}
+  B13: {status: done, note: "3 deliberate mutant/falsification Lean files in Falsify/*.lean rejected"}
+  B14: {status: n/a, note: "Exact formal proofs and exact arithmetic have direct oracles"}
+  B15: {status: n/a, note: "No untrusted network/parser inputs"}
+  B16: {status: n/a, note: "No C/C++/asm/unsafe native code"}
+  B17: {status: done, note: "autoImplicit=false, relaxedAutoImplicit=false, tasks.py audit report-only"}
+  B18: {status: done, note: "Lean 4 dependent type checker verifies 100% of proof code"}
+  B19: {status: n/a, note: "No concurrent/async application code"}
+  B20: {status: done, note: "Zero floating-point arithmetic; 100% exact integers/Fraction/Lean Reals"}
+  B21: {status: n/a, note: "No external runtime service dependencies"}
+  B22: {status: done, note: "Zero-Mathlib Lean 4.35.0 (15 theorems, strictly [propext, Classical.choice, Quot.sound], leanchecker PASS)"}
+  B23: {status: n/a, note: "No distributed/state-machine protocol"}
+  B24: {status: done, note: "Formal proofs written and checked directly in Lean 4"}
+  B25: {status: n/a, note: "No C/C++/Rust systems code"}
+  B26: {status: n/a, note: "No performance or speed claims"}
+  B27: {status: n/a, note: "No performance claims"}
+  B28: {status: n/a, note: "Deterministic mathematical proof, no stochastic experiments"}
+  B29: {status: n/a, note: "No statistical hypothesis testing"}
+  B30: {status: n/a, note: "No statistical effect-size claims"}
+  B31: {status: n/a, note: "No multiple statistical comparisons"}
+  B32: {status: n/a, note: "Not an experimental study"}
+  B33: {status: n/a, note: "No ML training or evaluation"}
+  B34: {status: n/a, note: "Does not ship generative AI at runtime"}
+  B35: {status: done, note: "Static audit in tasks.py audit checks R4, identity hygiene, and digests"}
+  B36: {status: n/a, note: "Static formal proof repo with no untrusted inputs, secrets, or network I/O"}
+  B37: {status: done, note: "SHA256SUMS.txt verified by tasks.py checksums"}
+  B38: {status: partial, note: "Archived in 0thernes-research-archive with DigiCert RFC 3161 TSA; standalone GitHub attestation pending repo publish"}
+  B39: {status: done, note: "All artifacts and PDFs hashed in SHA256SUMS.txt"}
+  B40: {status: done, note: "AXIOMS.txt, STATEMENT_FIDELITY.md, and verifier transcripts recorded"}
+  B41: {status: done, note: "LIMITATIONS.md states scope, AI assistance, and open status of Erdos #142"}
+  B42: {status: done, note: "CLAIMS.md gives explicit concrete refutation conditions per theorem"}
+  B43: {status: done, note: "REPLICATION.md gives verbatim clean-clone commands"}
+  B44: {status: todo, note: "Independent third-party machine replication not yet recorded"}
+  B45: {status: partial, note: "Internal adversarial negative controls and fidelity audit completed; external human peer review open"}

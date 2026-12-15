@@ -1,0 +1,25 @@
+# Sharp All-$k$ Uniform Interval Doubling and Binary-Tree Cantor Packing for $r_k(N)$
+
+> Zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX paper proving sharp all-k uniform interval doubling bounds and exact binary-tree Cantor packing for r_k(N).
+
+## Core Documentation
+
+- [README](README.md): Overview, main theorems, quickstart, and usage examples.
+- [AGENTS](AGENTS.md): Canonical instructions, hard rules, and verified commands.
+- [CLAIMS](CLAIMS.md): Claim-to-theorem and falsification ledger.
+- [LIMITATIONS](LIMITATIONS.md): Epistemic, formal, and verification boundaries.
+- [REPLICATION](REPLICATION.md): Clean-clone reproduction protocol.
+- [STATEMENT_FIDELITY](STATEMENT_FIDELITY.md): Fidelity audit between prose definitions and Lean types.
+- [Architecture](docs/architecture.md): Module graph and proof pipeline.
+- [Build Standard](docs/build-standard.md): Build Standard for LLMs v1.2.0.
+
+## Formal & Computational Artifacts
+
+- [PalomarChallenge](PalomarChallenge.lean): Isolated theorem statement surface.
+- [PalomarSolution](PalomarSolution.lean): Disjoint machine-checked proof surface.
+- [NonVacuity](NonVacuity.lean): Concrete parameter instantiations ruling out vacuous hypotheses.
+- [VerifyAxioms](VerifyAxioms.lean): Lean `#print axioms` audit script.
+- [AXIOMS](AXIOMS.txt): Recorded axiom output (`[propext, Classical.choice, Quot.sound]`).
+- [Verifier](scripts/verify_suite1.py): Independent exact-arithmetic verifier and negative-control runner.
+- [White Paper Source](paper/Donahue_2026_all_k_uniform_doubling.tex): AMS-LaTeX manuscript source.
+- [Checksums](SHA256SUMS.txt): SHA-256 digest manifest.

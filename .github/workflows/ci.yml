@@ -1,0 +1,27 @@
+name: Verify Suite 1 (Informational)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install audit helpers (optional schema validation)
+        run: python -m pip install --quiet pyyaml jsonschema
+      - name: Audit Build Standard v1.2.0 and SHA-256 checksums
+        run: python -B tasks.py audit
+      - name: Exact-arithmetic independent verifier
+        run: python -B tasks.py test
+      - name: Install elan & pinned Lean 4.35.0 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Full Lean build, axiom audit, leanchecker, and Falsify negative controls
+        run: python -B tasks.py reproduce
