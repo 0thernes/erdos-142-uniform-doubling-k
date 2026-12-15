@@ -28,7 +28,7 @@ flowchart LR
 - `UniformDoublingK/AsymptoticRate.lean` — Integer Bernoulli inequality, $d = \lceil \log_2(k+1) \rceil$ specialization, first-order $2 - 2/k - O(\log k/k^2)$ rate, and $\lim_{k \to \infty} = 2$ (Theorems 4–5).
 - `UniformDoublingK/DualCerts.lean` — Mixed floor/ceiling dual linear-combination certificates for $k \ge 6, 7, 8, 9, 10, 12, 16$ and higher Cantor corollaries (Theorem 6).
 - `PalomarChallenge.lean` / `PalomarSolution.lean` / `NonVacuity.lean` / `VerifyAxioms.lean` — Isolated Palomar challenge, disjoint proof discharge, non-vacuity witnesses, and axiom audit.
-- `Falsify/{BadCeilingExceedsTwo,BadSmallK3,BadRateBeatCeiling}.lean` — Three adversarial negative controls.
+- `Falsify/{BadCeiling,BadGap,BadMonotonicity}.lean` — Three adversarial negative controls.
 
 
 ## Design Boundaries

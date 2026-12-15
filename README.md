@@ -60,9 +60,9 @@ python3 scripts/verify_suite1.py --check-lean
 Running Lean directly on any negative control in `Falsify/` must fail with a non-zero exit code (confirming the theorems cannot prove false ratios or unguarded $k=3$ hypotheses):
 
 ```bash
-lake env lean Falsify/BadCeilingExceedsTwo.lean   # expected: non-zero exit code (type error)
-lake env lean Falsify/BadSmallK3.lean             # expected: non-zero exit code (type error)
-lake env lean Falsify/BadRateBeatCeiling.lean     # expected: non-zero exit code (type error)
+lake env lean Falsify/BadCeiling.lean       # expected: non-zero exit code (type error)
+lake env lean Falsify/BadGap.lean           # expected: non-zero exit code (type error)
+lake env lean Falsify/BadMonotonicity.lean  # expected: non-zero exit code (type error)
 ```
 
 
