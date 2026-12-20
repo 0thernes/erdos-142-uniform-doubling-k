@@ -1,6 +1,6 @@
 # Sharp All-$k$ Uniform Interval Doubling and Binary-Tree Cantor Packing for $r_k(N)$
 
-> Zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX paper proving sharp all-k uniform interval doubling bounds and exact binary-tree Cantor packing for r_k(N).
+> Zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX paper proving first-order sharp doubling bounds as k grows and exact binary-tree Cantor packing for r_k(N).
 
 ## Core Documentation
 
@@ -23,3 +23,4 @@
 - [Verifier](scripts/verify_suite1.py): Independent exact-arithmetic verifier and negative-control runner.
 - [White Paper Source](paper/Donahue_2026_all_k_uniform_doubling.tex): AMS-LaTeX manuscript source.
 - [Checksums](SHA256SUMS.txt): SHA-256 digest manifest.
+- [Three proved negations](scripts/Refutations.lean) and [verifier tests](scripts/test_verifier.py).

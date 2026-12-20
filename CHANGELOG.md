@@ -4,6 +4,10 @@ All notable changes to `erdos-142-uniform-doubling-k` are recorded here. Format 
 
 ## [Unreleased]
 
+- **Bug.** Require the exact negative diagnostics and reject optimized Python, missing reports and incomplete manifests. Add three positive Lean refutations and five verifier tests.
+- **Gap.** Distinguish the six comparison theorems, four further corollaries and five examples. State the packing hypotheses in C2 and separate the integer rate from its asymptotic interpretation.
+- **Issue.** Pin CI tool sources. Preserve the source version and distinguish it from the [v1.0.1 archive](https://github.com/0thernes/erdos-142-uniform-doubling-k/releases/tag/v1.0.1).
+
 ## [1.0.0] - 2026-12-15
 
 ### Added

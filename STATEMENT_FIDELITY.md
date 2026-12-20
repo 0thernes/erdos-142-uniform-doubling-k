@@ -2,7 +2,7 @@
 
 - **Author:** Alexander Stephen Donahue (`ORCID: 0009-0006-8168-9648`, Independent Researcher, Spokane, Washington)
 - **Toolchain:** Lean `v4.35.0` (zero Mathlib, `autoImplicit = false`, `relaxedAutoImplicit = false`)
-- **Status:** Machine-checked (`zero sorry`, `zero admit`, `zero native_decide`, `zero custom axioms`); not externally peer reviewed. Does not resolve Erdős Problem #142, which remains open.
+- **Status:** Proof modules machine-checked (`zero sorry`, `zero admit`, `zero native_decide`, `zero custom axioms`); not externally peer reviewed. Does not resolve Erdős Problem #142, which remains open.
 
 ## First-Principles Definitions
 
@@ -15,13 +15,17 @@
 ## Theorem-by-Theorem Audit (`PalomarChallenge.lean` vs. `PalomarSolution.lean`)
 
 1. **`all_k_cantor_doubling`:** Exact match to Theorem 1 (`(2m + 1) * r k N ≤ (m + 1) * r k (2 * N)` for all `k ≥ 4`, `1 ≤ m ≤ 2^d`, `2 * m * (k - 1)^d ≤ (k - 3) * (k - 2)^d`, and EVERY `N ≥ 1`). Cleared-denominator integer form eliminates division-by-zero junk values.
-2. **`all_k_general_multiplier_cantor`:** Exact match to Theorem 2 for arbitrary integer multiplier `M ≥ 2`, `k ≥ M + 2`, and every `N ≥ 1`.
+2. **`all_k_general_multiplier_cantor`:** Exact match to Theorem 2 under the additional hypotheses $1\le m\le2^d$ and $Mm(k-1)^d\le(k-1-M)(k-2)^d$, for arbitrary integer multiplier `M ≥ 2`, `k ≥ M + 2`, and every `N ≥ 1`.
 3. **`universal_ceiling_all_M`:** Exact match to Theorem 3 (`N₀ = ⌈k/M⌉ ≥ 1` and `N₀ * r k (M * N₀) ≤ (M * N₀ - 1) * r k N₀`). Matches the exact infimum upper bound $M - 1/\lceil k/M \rceil$ without asymptotic slack.
-4. **`all_k_exact_first_order_rate`:** Exact match to Theorem 4 (`k ≥ 10`, `d = bitLen k`, `m = ((k - 3) * (k - 1 - d)) / (2 * (k - 1)) ≥ 1`, `(2m + 1) * r k N ≤ (m + 1) * r k (2 * N)`), yielding $2 - \frac{2}{k} - O(\frac{\log k}{k^2})$.
+4. **`all_k_exact_first_order_rate`:** Exact match to Theorem 4 (`k ≥ 10`, `d = bitLen k`, `m = ((k - 3) * (k - 1 - d)) / (2 * (k - 1)) ≥ 1`, `(2m + 1) * r k N ≤ (m + 1) * r k (2 * N)`). The paper derives $2 - \frac{2}{k} - O(\frac{\log k}{k^2})$.
 5. **`inf_doubling_tends_to_two`:** Exact match to Theorem 5 (`∀ q ≥ 1, ∃ K₀, ∀ k ≥ K₀, ∀ N ≥ 1, (2q - 1) * r k N ≤ q * r k (2 * N)`), proving $\lim_{k \to \infty} \inf_{N \ge 1} \frac{r_k(2N)}{r_k(N)} = 2$.
 6. **`small_k_sharp_all_N_bounds`:** Exact match to Theorem 6 (7 simultaneous unconditional all-$N$ lower bounds for $k \ge 6, 7, 8, 9, 10, 12, 16$: $17/11, 21/13, 5/3, 32/19, 19/11, 16/9, 11/6$). Note: during formalization, Lean's kernel caught a subtle $N = 1$ edge case (`fa + cb > fW` when `fW = 0, fa = 0, cb = 1`) in an initial draft LP script, forcing strict enforcement of `a + b ≤ W` in all mixed floor/ceiling separation constraints; all 7 rational bounds survived unchanged with strictly sound certificates.
 
+The four larger thresholds (20, 32, 64 and 128) have separate proofs in [DualCerts](UniformDoublingK/DualCerts.lean). These bounds carry no fixed-$k$ optimality claim. The limit above varies $k$. It gives no eventual estimate at $k=3$.
+
 ## Non-Vacuity & Negative Controls
+
+The challenge file has six intentional placeholders. The verifier compares the six theorem headers as text. This is a drift check. It provides no independent external comparator verdict. Each false statement also has a [Lean proof of its negation](scripts/Refutations.lean).
 
 - `NonVacuity.lean` proves concrete witnesses `r 4 2 = 2`, `r 4 4 ≤ 3`, `r 6 5 = 5`, `r 6 6 ≤ 5`, and concrete instantiations of Theorems 1–5.
 - `Falsify/` contains three negative controls verifying that the framework rejects false claims:

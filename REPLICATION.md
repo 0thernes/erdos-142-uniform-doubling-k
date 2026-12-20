@@ -8,33 +8,21 @@ This document gives the exact deterministic commands required to reproduce every
 - **Python:** Python `3.12+` (standard library only for `scripts/verify_suite1.py`; `pyyaml` and `jsonschema` optional for `tasks.py audit` schema check).
 - **LaTeX (optional, for PDF rebuild):** `tectonic` (or `pdflatex` with `amsart`, `amsmath`, `amsthm`, `amssymb`, `hyperref`).
 
-## Clean-Clone Verification Steps
+## Replay from a clean checkout or source archive
 
-1. Verify single-version consistency, Build Standard v1.2.0 controls, and SHA-256 manifest:
-   ```bash
-   python3 tasks.py audit
-   ```
-2. Build all Lean modules and verify zero `sorry` / zero custom axioms / `leanchecker` acceptance / all 3 `Falsify/*.lean` rejections:
-   ```bash
-   python3 tasks.py reproduce
-   ```
-3. Or execute every step individually:
-   ```bash
-   lake build
-   lake env lean VerifyAxioms.lean
-   lake env lean PalomarChallenge.lean
-   lake env leanchecker PalomarSolution
-   lake env leanchecker NonVacuity
-   python3 scripts/verify_suite1.py --check-lean
-   ```
+Use LF line endings and an unoptimized Python interpreter. Run the following at the project root.
 
-## Expected Output
+```sh
+python3 -B tasks.py audit
+python3 -B tasks.py reproduce
+```
 
-- `lake build` exits `0` with zero errors.
-- `VerifyAxioms.lean` prints every headline theorem depending strictly on `[propext, Classical.choice, Quot.sound]`, matching `AXIOMS.txt`.
-- `lake env leanchecker PalomarSolution` and `lake env leanchecker NonVacuity` both exit `0`.
-- `scripts/verify_suite1.py --check-lean` exits `0`, confirming all exact-arithmetic invariants and confirming every `Falsify/*.lean` negative control exits non-zero.
-- `python3 tasks.py checksums` verifies every file digest in `SHA256SUMS.txt`.
+1. The audit compares the entire sorted manifest with the Git index. In an extracted source archive it uses all files outside `.lake` and `__pycache__`. Keep build logs outside the archive. Install PyYAML and jsonschema for the optional project schema test.
+2. Five test methods check how the verifier handles corrupt inputs. The arithmetic script checks five dual certificates, sample tree spans, the rate formula for $10\le k\le512$ and the exact finite maxima for $6\le k\le10$, $1\le N\le16$. See the [scope ledger](CLAIMS.md).
+3. Lake builds the proof targets. All 15 reports must match [AXIOMS.txt](AXIOMS.txt). Six intentional warnings belong only to the isolated challenge. Both `lake env leanchecker --fresh PalomarSolution` and `lake env leanchecker --fresh NonVacuity` must succeed.
+4. `lake env lean -DwarningAsError=true scripts/Refutations.lean` proves all three negations. Each file under `Falsify/` must exit 1 with exactly the expected JSON diagnostic at the expected position. An import error, missing file, unexpected success or crash fails the run. Reassess diagnostics when changing the Lean toolchain.
+
+Use `python3 -B tasks.py test` for the tests and arithmetic only. To rebuild the paper separately, run `tectonic paper/Donahue_2026_all_k_uniform_doubling.tex` in a disposable copy. A rebuilt PDF can have different timestamps.
 
 ## Verification Boundaries
 

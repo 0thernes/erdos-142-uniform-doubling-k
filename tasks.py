@@ -10,6 +10,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Disable Python optimization.")
+
 ROOT = Path(__file__).resolve().parent
 VERIFIER = "scripts/verify_suite1.py"
 BANNED_R4 = (
@@ -45,15 +48,12 @@ def cmd_setup() -> None:
 
 
 def cmd_test() -> None:
+    run([sys.executable, "-B", "scripts/test_verifier.py"])
     run([sys.executable, "-B", VERIFIER])
 
 
 def cmd_reproduce() -> None:
-    run(["lake", "build"])
-    run(["lake", "env", "lean", "VerifyAxioms.lean"])
-    run(["lake", "env", "lean", "PalomarChallenge.lean"])
-    run(["lake", "env", "leanchecker", "PalomarSolution"])
-    run(["lake", "env", "leanchecker", "NonVacuity"])
+    run([sys.executable, "-B", "scripts/test_verifier.py"])
     run([sys.executable, "-B", VERIFIER, "--check-lean"])
 
 
@@ -64,24 +64,30 @@ def cmd_llms() -> None:
     print("Regenerated llms-full.txt")
 
 
+def inventory() -> list[str]:
+    # A checkout uses the Git index. An extracted archive must be kept clean.
+    if (ROOT / ".git").exists():
+        data = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
+        files = set(data.decode("utf-8").rstrip("\0").split("\0"))
+    else:
+        files = set()
+        for directory, dirs, names in ROOT.walk():
+            dirs[:] = [d for d in dirs if d not in (".lake", "__pycache__")]
+            files.update((directory / n).relative_to(ROOT).as_posix() for n in names)
+    return sorted(files - {"SHA256SUMS.txt"})
+
+
 def cmd_regen_checksums() -> None:
-    tracked = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines()
-    lines = []
-    for rel in sorted(p for p in tracked if p and p != "SHA256SUMS.txt"):
-        p = ROOT / rel
-        if p.is_file():
-            if p.suffix.lower() not in (".pdf", ".png", ".jpg", ".gz", ".zip", ".tsr", ".ots"):
-                raw = p.read_bytes()
-                if b"\r\n" in raw:
-                    p.write_bytes(raw.replace(b"\r\n", b"\n"))
-            lines.append(f"{sha256_file(p)}  {rel}\n")
-    (ROOT / "SHA256SUMS.txt").write_bytes("".join(lines).encode("utf-8"))
-    print(f"Wrote SHA256SUMS.txt ({len(lines)} files)")
+    rows = [f"{sha256_file(ROOT / rel)}  {rel}\n" for rel in inventory()]
+    (ROOT / "SHA256SUMS.txt").write_bytes("".join(rows).encode("utf-8"))
+    print(f"Wrote SHA256SUMS.txt ({len(rows)} files)")
 
 
 def cmd_checksums() -> None:
     manifest = ROOT / "SHA256SUMS.txt"
     rows = [ln for ln in manifest.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    if [row.partition("  ")[2] for row in rows] != inventory():
+        raise SystemExit("FAIL manifest differs from sorted source inventory")
     for ln in rows:
         digest, rel = ln.split("  ", 1)
         p = ROOT / rel

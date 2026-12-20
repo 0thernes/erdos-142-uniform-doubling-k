@@ -9,20 +9,25 @@ Verifies WITHOUT any LP solver (pure Python standard library + fractions.Fractio
      variables and strict a + b <= W + separation for every N >= 1.
   2. Exact integer Binary-Tree Cantor Packing recurrence (treeGap + induction) and
      Theorem 4 Bernoulli rate (k = 10..512), comparing against universal ceiling 2 - 1/ceil(k/2).
-  3. Exact brute-force values of r_k(N) for small (k, N), verifying both every
-     lower bound and exact attainment of the universal ceiling at N_0 = ceil(k/M).
+  3. Exact brute-force values of r_k(N) for small (k, N), verifying both five
+     lower bounds and exact attainment of the universal ceiling at N_0 = ceil(k/2).
   4. Optional CLI flag `--check-lean` verifies `lake build`, `VerifyAxioms.lean`,
      standalone `PalomarChallenge.lean`, `leanchecker`, and confirms all 3 `Falsify/`
-     negative controls fail elaboration with nonzero exit code.
+     negative controls fail at the intended tactic. Separate positive proofs refute their statements.
 """
 
 from __future__ import annotations
 
+import json
+import re
 import math
 import subprocess
 import sys
 from fractions import Fraction
 from pathlib import Path
+
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Disable Python optimization.")
 
 
 def fl(D: int, a: int, N: int) -> int:
@@ -199,7 +204,7 @@ def tree_span(k: int, d: int, g: int, m: int) -> int:
 
 
 def verify_cantor_and_bernoulli() -> None:
-    print("[2] Checking Binary-Tree Cantor Packing & Theorem 4 Bernoulli rate (k = 4..512)...")
+    print("[2] Checking Binary-Tree Cantor Packing & Theorem 4 Bernoulli rate (sample tree spans, rate for k = 10..512)...")
     # Check exact integer treeSpan against continuous Cantor bound for sample (k, d, g, m)
     for k in (4, 5, 6, 8, 12, 16, 32, 64):
         for d in range(1, 6):
@@ -222,7 +227,7 @@ def verify_cantor_and_bernoulli() -> None:
         assert 2 * m * ((k0 - 1) ** d) <= (k0 - 3) * ((k0 - 2) ** d)
         assert 1 <= m <= (1 << d)
         assert 2 * m + 1 == num and m + 1 == den
-    print("    PASS Cantor tree packing (zero rounding loss) & Bernoulli rate verified for k = 4..512")
+    print("    PASS Cantor tree packing (zero rounding loss) & Bernoulli rate verified for sample tree spans, rate for k = 10..512")
 
 
 def exact_rk_bruteforce(k: int, N: int) -> int:
@@ -276,31 +281,98 @@ def verify_small_N_bruteforce() -> None:
         print(f"    PASS k={k:2d}: r_k(1..16)={ [vals[n] for n in range(1, 17)] }, ceiling attained at N0={N0}: {vals[2*N0]}/{vals[N0]}")
 
 
+
+# Record only the diagnostic fields relevant to each deliberate failure in Lean 4.35.
+EXPECTED = {
+    "BadCeiling.lean": (14, 26,
+        'omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e ≥ 0\n  d ≥ 0\n  7*d - 4*e ≥ 1\n  c ≥ 1\n  b ≥ 0\n  a ≥ 0\n  5*a - 3*b ≥ 0\nwhere\n a := ↑(r 6 ((6 + 2 - 1) / 2))\n b := ↑(r 6 (2 * ((6 + 2 - 1) / 2)))\n c := ↑N\n d := ↑(r 6 N)\n e := ↑(r 6 (2 * N))'),
+    "BadGap.lean": (9, 2,
+        'Tactic `decide` proved that the proposition\n  fl 24 4 1 + cl 24 6 1 ≤ fl 24 12 1\nis false'),
+    "BadMonotonicity.lean": (9, 2,
+        'omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 ≤ a ≤ 3\nwhere\n a := ↑(r 4 4)'),
+}
+AXIOMS = ["propext", "Classical.choice", "Quot.sound"]
+
+
+def check_failure(name: str, result: subprocess.CompletedProcess) -> None:
+    line, column, diagnostic = EXPECTED[name]
+    assert result.returncode == 1 and not result.stderr.strip(), (name, result)
+    # json.loads rejects a second diagnostic and any unstructured output.
+    error = json.loads(result.stdout)
+    assert error["severity"] == "error" and not error["isSilent"], error
+    assert error["fileName"].replace(chr(92), "/") == "Falsify/" + name, error
+    assert error["pos"] == {"line": line, "column": column}, error
+    assert error["data"] == diagnostic, error
+
+
+def check_reports(root: Path, output: str) -> None:
+    source = (root / "VerifyAxioms.lean").read_text(encoding="utf-8")
+    targets = re.findall(r"^#print axioms (\S+)$", source, re.M)
+    cfg = json.loads((root / "comparator.json").read_bytes())
+    assert len(set(targets)) == len(targets) == 15, targets
+    assert targets[:6] == cfg["theorem_names"] and cfg["permitted_axioms"] == AXIOMS
+    expected = [f"'{t}' depends on axioms: [{', '.join(AXIOMS)}]" for t in targets]
+    assert (root / "AXIOMS.txt").read_text(encoding="utf-8").splitlines() == expected
+    assert output.splitlines() == expected, output
+
+
+def check_sources(root: Path) -> None:
+    # Textual scope check. Lean checks the types and proofs separately.
+    controls = root / "Falsify"
+    assert {p.name for p in controls.glob("*.lean")} == set(EXPECTED)
+    refutations = (root / "scripts/Refutations.lean").read_text(encoding="utf-8")
+    assert refutations.count("\nexample : ") == len(EXPECTED)
+    for name in EXPECTED:
+        body = (controls / name).read_text(encoding="utf-8")
+        claims = re.findall(r"^theorem \w+ : (.+) := by$", body, re.M)
+        assert len(claims) == 1 and f"example : ¬ ({claims[0]}) := by" in refutations, name
+    challenge = (root / "PalomarChallenge.lean").read_text(encoding="utf-8")
+    solution = (root / "PalomarSolution.lean").read_text(encoding="utf-8")
+    headers = re.findall(r"^theorem (.*?) := by\n  sorry$", challenge, re.M | re.S)
+    assert len(headers) == 6
+    for header in headers:
+        assert solution.count("\ntheorem " + header + " :=\n") == 1, header
+
+
 def verify_lean_and_falsify(repo_root: Path) -> None:
-    print("[4] Checking Lean 4.35.0 build, axioms, standalone PalomarChallenge, leanchecker, and Falsify/...")
-    for cmd in [
-        ["lake", "build"],
-        ["lake", "env", "lean", "VerifyAxioms.lean"],
-        ["lean", "PalomarChallenge.lean"],
-        ["lake", "env", "leanchecker", "PalomarSolution"],
-        ["lake", "env", "leanchecker", "NonVacuity"],
-    ]:
-        res = subprocess.run(cmd, cwd=repo_root, capture_output=True, text=True)
-        assert res.returncode == 0, f"Command {cmd} failed:\n{res.stdout}\n{res.stderr}"
-        if "VerifyAxioms.lean" in cmd:
-            for line in res.stdout.splitlines():
-                if "depends on axioms:" in line:
-                    assert "sorryAx" not in line and "Lean.ofReduceBool" not in line
-    for neg in sorted((repo_root / "Falsify").glob("*.lean")):
-        res = subprocess.run(["lake", "env", "lean", str(neg)], cwd=repo_root, capture_output=True, text=True)
-        assert res.returncode != 0, f"NEGATIVE CONTROL UNEXPECTEDLY PASSED: {neg}"
-        print(f"    PASS negative control rejected as expected: {neg.name} (exit {res.returncode})")
+    print("[4] Checking Lean proof targets, dependencies, isolated template and controls...")
+    check_sources(repo_root)
+
+    def lake(*args: str, negative: bool = False) -> subprocess.CompletedProcess:
+        result = subprocess.run(["lake", *args], cwd=repo_root, capture_output=True,
+                                encoding="utf-8", timeout=900)
+        if not negative and result.returncode:
+            raise RuntimeError(f"{args} failed:\n{result.stdout}\n{result.stderr}")
+        return result
+
+    print(lake("build").stdout)
+    audit = lake("env", "lean", "-DwarningAsError=true", "VerifyAxioms.lean")
+    check_reports(repo_root, audit.stdout)
+    print(audit.stdout)
+    template = lake("env", "lean", "--json", "PalomarChallenge.lean")
+    warnings = [json.loads(row) for row in template.stdout.splitlines()]
+    assert len(warnings) == 6 and all(
+        w["severity"] == "warning" and w["kind"] == "hasSorry"
+        and w["fileName"] == "PalomarChallenge.lean" for w in warnings
+    ), warnings
+    print("    PASS six intentional placeholders in the isolated template")
+    for target in ("PalomarSolution", "NonVacuity"):
+        lake("env", "leanchecker", "--fresh", target)
+        print("    PASS fresh kernel replay:", target)
+    lake("env", "lean", "-DwarningAsError=true", "scripts/Refutations.lean")
+    print("    PASS three constructive refutations")
+    for name in EXPECTED:
+        check_failure(name, lake("env", "lean", "--json", "Falsify/" + name, negative=True))
+        print("    PASS expected failure:", name)
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] not in ([], ["--check-lean"]):
+        raise SystemExit("Usage: verify_suite1.py [--check-lean]")
     verify_dual_certificates()
     verify_cantor_and_bernoulli()
     verify_small_N_bruteforce()
     if "--check-lean" in sys.argv:
         verify_lean_and_falsify(Path(__file__).resolve().parent.parent)
-    print("\nALL SUITE 1 INDEPENDENT VERIFICATIONS PASSED.")
+        print("Lean replay and controls passed.")
+    print("Independent arithmetic checks passed.")
