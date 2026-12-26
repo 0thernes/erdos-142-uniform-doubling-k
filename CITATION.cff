@@ -3,6 +3,7 @@ message: "If you use this formalization or white paper, please cite it as below.
 title: "Sharp All-k Uniform Interval Doubling and Binary-Tree Cantor Packing for r_k(N)"
 type: software
 version: "1.0.0"
+doi: "10.5281/zenodo.25241426"
 date-released: "2026-12-15"
 license: Apache-2.0
 authors:
